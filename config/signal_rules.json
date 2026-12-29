@@ -1,0 +1,23 @@
+{
+  "provider": "csv",
+  "csv_directory": "var/import",
+  "database": "var/signals.sqlite",
+  "publication_delay_minutes": 15,
+  "poll_seconds": 60,
+  "premarket_summary": false,
+  "minimum_reward_risk": 2.0,
+  "maximum_extension_atr": 0.5,
+  "breakout_relative_volume": 1.5,
+  "retest_volume_ratio": 0.9,
+  "require_breakout_retest": true,
+  "allow_countertrend": false,
+  "pivot_width": 3,
+  "zone_width_atr": 0.35,
+  "zone_lookback": 100,
+  "volume_lookback": 20,
+  "minimum_volume_samples": 8,
+  "max_setup_bars": 16,
+  "cooldown_minutes": 60,
+  "messages_enabled": false,
+  "event_dates": {}
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pluto Swing Signals</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="masthead">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">P</span>
+        <div><p class="brand-name">PLUTO TRADING INTELLIGENCE</p><h1>Swing signals</h1></div>
+      </div>
+      <button id="scan" type="button" disabled>Run scan</button>
+    </header>
+    <div class="overview">
+      <p id="snapshot">Loading watchlist…</p>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </div>
+    <section class="panel detail on-demand" aria-labelledby="on-demand-title">
+      <h2 id="on-demand-title">On-Demand Analysis</h2>
+      <form id="symbol-form">
+        <label for="ticker">Equity or ETF ticker</label>
+        <input id="ticker" name="ticker" type="text" maxlength="15" placeholder="e.g. SPY"
+               autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <button id="scan-symbol" type="submit" disabled>Scan Symbol</button>
+        <button id="clear-symbol" type="button" disabled>Clear result</button>
+      </form>
+      <p id="symbol-status" role="status" aria-live="polite"></p>
+      <div id="symbol-result"></div>
+    </section>
+    <div class="layout">
+      <section class="panel watchlist" aria-labelledby="watchlist-title">
+        <header class="panel-header"><h2 id="watchlist-title">Watchlist</h2><span id="symbol-count"></span></header>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Symbol</th><th scope="col">Daily bias</th><th scope="col">4H bias</th><th scope="col">Setups</th></tr></thead>
+            <tbody id="watchlist"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="detail" class="panel detail" aria-label="Selected symbol"></section>
+    </div>
+    <footer>Completed regular-session candles <span>·</span> Chicago time <span>·</span> Signal only</footer>
+  </main>
+</body>
+</html>
