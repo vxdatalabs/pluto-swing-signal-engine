@@ -95,3 +95,7 @@ python -m swing_signal_engine.scanner validate
 The second command checks coverage against the default CSV configuration after generating demo files. Offline tests cover session boundaries, stale inputs, incomplete aggregates, state transitions, replay causality, deduplication, on-demand isolation, contention, and mocked authorization and rate-limit failures. The originating operational build passed 44 offline tests. This standalone edition passed **39 offline tests** in a clean Python 3.13 environment. Its end-to-end fixture checked all 37 watchlist symbols and a separate XOM on-demand scan with outbound HTTP blocked.
 
 The engine evaluates the underlying equity or ETF and produces research signals. Historical and synthetic outcomes are hypothetical. Venue coverage, revisions, and volume definitions can vary by provider. A short price history can prevent readiness, and a same-candle target/stop touch can leave the outcome ambiguous. The standalone adapter uses operator-confirmed capacity and process-local rate-limit handling. Shared applications require their own coordination. The dashboard is a local tool and binds to loopback.
+
+## License
+
+Released under the [MIT License](LICENSE). The Wyckoff chart-labeler data model retains its [original MIT notice](docs/WYCKOFF-LICENSE).

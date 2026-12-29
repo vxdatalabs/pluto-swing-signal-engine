@@ -4,4 +4,4 @@ The portfolio repository uses a default-deny tracked-file allowlist. Source, san
 
 The dashboard binds to loopback. Scan mutations require a local dashboard request token. The optional live adapter uses a fixed read-only price-history URL with redirects disabled and operator-supplied access credentials. The standalone demo defaults to CSV and generates fictional candles locally. Network responses and credentials are outside the demo and regression fixtures.
 
-The MIT notice in [WYCKOFF-LICENSE](WYCKOFF-LICENSE) accompanies the reused Wyckoff chart-labeler data model. Review licensing for the remainder of the project before public release.
+This repository is released under the [MIT License](../LICENSE). The reused Wyckoff chart-labeler data model retains its [original MIT notice](WYCKOFF-LICENSE).
