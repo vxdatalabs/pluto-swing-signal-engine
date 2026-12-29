@@ -177,7 +177,7 @@ except MarketDataError as error:
                     testcase.assertTrue(request("do_GET", "/api/results")[1]["on_demand"]["running"])
                     pending.pop()()
                     result = request("do_GET", "/api/results")[1]
-                    testcase.assertEqual(len(result["watchlist"]), 37)
+                    testcase.assertEqual(len(result["watchlist"]), 40)
                     testcase.assertEqual(result["on_demand"]["result"]["setups"][0]["signal_id"], "preserved")
                     testcase.assertIsNotNone(result["on_demand"]["completed_at"])
                     testcase.assertEqual(request("do_POST", endpoint, {"symbol": "QQQ"}, token)[0], 202)

@@ -41,7 +41,7 @@ python -m examples.generate_demo
 python -m swing_signal_engine.scanner browser
 ```
 
-Open the local dashboard at [127.0.0.1:8765](http://127.0.0.1:8765) if your browser does not open automatically. Use `browser --port 8766` if port 8765 is occupied. **Run scan** refreshes the 37-symbol table. Select a symbol to inspect its bias, zones, and setup details. Under **On-Demand Analysis**, enter **XOM**, which the generator supplies outside the permanent watchlist. **Clear result** clears the panel while keeping the symbol’s setup history. The synthetic generator takes an optional `--through YYYY-MM-DD` for repeatable dated fixtures and refuses to overwrite existing files.
+Open the local dashboard at [127.0.0.1:8765](http://127.0.0.1:8765) if your browser does not open automatically. Use `browser --port 8766` if port 8765 is occupied. **Run scan** refreshes the 40-symbol table. Select a symbol to inspect its bias, zones, and setup details. Under **On-Demand Analysis**, enter **XOM**, which the generator supplies outside the permanent watchlist. **Clear result** clears the panel while keeping the symbol’s setup history. The synthetic generator takes an optional `--through YYYY-MM-DD` for repeatable dated fixtures and refuses to overwrite existing files.
 
 The dashboard uses America/Chicago timestamps. A standard US session yields an 8:30 a.m.–12:30 p.m. bar and a 12:30–3:00 p.m. closing bar. An early close uses its own calendar boundary. The default publication buffer is 15 minutes.
 
@@ -51,9 +51,10 @@ The dashboard uses America/Chicago timestamps. A standard US session yields an 8
 |---|---|
 | Broad market and financials | SPY, QQQ, IWM, JPM |
 | Technology, semiconductors, and media | NVDA, MU, TSLA, AMZN, AAPL, GOOGL, AMD, AVGO, META, MSFT, PLTR, APP, ARM, ALAB, CRDO, NBIS, RDDT, SNDK, INTC, NFLX |
+| Cybersecurity | PANW, CRWD, S |
 | Additional equities | SPCX, ANT, COIN, MSTR, HOOD, RKLB, ASTS, IONQ, RGTI, SOFI, TEM, OKLO, SMR |
 
-The ticker list is configuration. The generated series are fictional even when labeled with real tickers. [Watchlist configuration](config/watchlist.json)
+The ticker list is configuration. The demo generates fictional OHLCV for all 40 watchlist symbols plus XOM. Live Schwab coverage and history readiness for PANW, CRWD, and S are pending supervised validation. [Watchlist configuration](config/watchlist.json)
 
 ## Optional Schwab market data
 
@@ -92,7 +93,7 @@ python -m unittest discover -s tests -v
 python -m swing_signal_engine.scanner validate
 ```
 
-The second command checks coverage against the default CSV configuration after generating demo files. Offline tests cover session boundaries, stale inputs, incomplete aggregates, state transitions, replay causality, deduplication, on-demand isolation, contention, and mocked authorization and rate-limit failures. The originating operational build passed 44 offline tests. This standalone edition passed **39 offline tests** in a clean Python 3.13 environment. Its end-to-end fixture checked all 37 watchlist symbols and a separate XOM on-demand scan with outbound HTTP blocked.
+The second command checks coverage against the default CSV configuration after generating demo files. Offline tests cover session boundaries, stale inputs, incomplete aggregates, state transitions, replay causality, deduplication, on-demand isolation, contention, and mocked authorization and rate-limit failures. The originating operational build passed 44 offline tests. This standalone edition passed **39 offline tests** in a clean Python 3.13 environment. Its end-to-end fixture checked all 40 watchlist symbols and a separate XOM on-demand scan with outbound HTTP blocked.
 
 The engine evaluates the underlying equity or ETF and produces research signals. Historical and synthetic outcomes are hypothetical. Venue coverage, revisions, and volume definitions can vary by provider. A short price history can prevent readiness, and a same-candle target/stop touch can leave the outcome ambiguous. The standalone adapter uses operator-confirmed capacity and process-local rate-limit handling. Shared applications require their own coordination. The dashboard is a local tool and binds to loopback.
 

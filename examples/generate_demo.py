@@ -50,14 +50,18 @@ def generate(directory, last, watchlist):
 def main():
     import json
 
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Generates the configured watchlist plus XOM for the on-demand demo.",
+    )
     parser.add_argument("--directory", type=Path, default=Path("var/import"))
     parser.add_argument("--through", type=date.fromisoformat, default=datetime.now(ET).date())
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     watchlist = json.loads((root / "config/watchlist.json").read_text())
-    generate(args.directory, args.through, [*watchlist, "XOM"])
-    print(f"Synthetic OHLCV generated for {len(watchlist) + 1} symbols in {args.directory}")
+    symbols = (*watchlist, "XOM")
+    generate(args.directory, args.through, symbols)
+    print(f"Synthetic OHLCV generated for {len(symbols)} symbols in {args.directory}")
 
 
 if __name__ == "__main__":
